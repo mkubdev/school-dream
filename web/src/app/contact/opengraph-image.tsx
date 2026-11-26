@@ -9,6 +9,6 @@ export default function Image() {
     kicker: "Restons en contact",
     title: "Contact",
     lead: "Partenariat, don, événement ou intervention en école : écrivez-nous.",
-    photo: "/images/rencontres-1.jpg",
+    photo: "rencontres-1.jpg",
   });
 }

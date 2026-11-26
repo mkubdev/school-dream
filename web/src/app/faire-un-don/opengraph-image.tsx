@@ -9,6 +9,6 @@ export default function Image() {
     kicker: "Chaque don compte",
     title: "Faire un don",
     lead: "Don en ligne sur HelloAsso, reçu fiscal automatique et 66 % de réduction d'impôt.",
-    photo: "/images/terrain-lao.jpg",
+    photo: "salle-de-classe.jpg",
   });
 }

@@ -4,17 +4,16 @@ import { SITE } from "@/lib/site";
 /**
  * Métadonnées d'une page : titre, description, canonical, Open Graph.
  * Chaque `page.tsx` exporte `metadata` / `generateMetadata` construit ici.
+ * L'image de partage vient du fichier `opengraph-image.tsx` du segment.
  */
 export function buildPageMeta({
   path,
   title,
   description,
-  image = "/images/collectif.jpg",
 }: {
   path: string;
   title?: string;
   description: string;
-  image?: string;
 }): Metadata {
   const fullTitle = title ? `${title} | ${SITE.name}` : SITE.name;
   return {
@@ -28,7 +27,6 @@ export function buildPageMeta({
       url: path,
       title: fullTitle,
       description,
-      images: [{ url: image }],
     },
     twitter: { card: "summary_large_image", title: fullTitle, description },
   };

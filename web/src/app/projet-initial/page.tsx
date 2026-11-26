@@ -15,7 +15,6 @@ export const metadata = buildPageMeta({
   title: "Projet initial",
   description:
     "Contexte, terrain, équipe et budget du projet de collège à Lao, à 30 km de Ouagadougou (Burkina Faso).",
-  image: "/images/salle-de-classe.jpg",
 });
 
 const FIGURES = [

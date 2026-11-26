@@ -26,14 +26,16 @@ const C = {
 const PHOTO_WIDTH = 470;
 const BAND_HEIGHT = 10;
 
-const root = process.cwd();
-const read = (path: string) => readFile(join(root, path));
+// Chemins écrits en dur (pas de `join` dynamique) : le traçage des fichiers
+// du build n'embarque que ces dossiers, pas tout le projet.
+const fontsDir = join(process.cwd(), "src", "lib", "og", "fonts");
+const imagesDir = join(process.cwd(), "public", "images");
 
 const assets = Promise.all([
-  read("src/lib/og/fonts/Poppins-Medium.ttf"),
-  read("src/lib/og/fonts/Poppins-SemiBold.ttf"),
-  read("src/lib/og/fonts/SourceSerif4-Regular.ttf"),
-  read("public/images/logo.jpg"),
+  readFile(join(fontsDir, "Poppins-Medium.ttf")),
+  readFile(join(fontsDir, "Poppins-SemiBold.ttf")),
+  readFile(join(fontsDir, "SourceSerif4-Regular.ttf")),
+  readFile(join(imagesDir, "logo.jpg")),
 ]);
 
 const toDataUri = (buf: Buffer, type = "image/jpeg") =>
@@ -47,7 +49,7 @@ export type OgContent = {
   title: string;
   highlight?: string;
   lead: string;
-  /** Chemin depuis `public/`, ex. `/images/collectif.jpg`. */
+  /** Fichier de `public/images/`, ex. `collectif.jpg`. */
   photo: string;
   /** `object-position` de la photo (cadrage). */
   photoPosition?: string;
@@ -64,12 +66,24 @@ export async function renderOgImage({
   titleSize = 68,
 }: OgContent) {
   const [poppins500, poppins600, serif400, logo] = await assets;
-  const photoData = await read(join("public", photo));
+  const photoData = await readFile(join(imagesDir, photo));
 
-  const [before, after] =
-    highlight && title.includes(highlight)
-      ? title.split(highlight)
-      : [title, undefined];
+  // Satori ne fait pas de texte « inline » mixte : un span par mot, en
+  // flex-wrap ; le passage surligné reste d'un seul tenant.
+  const split = (text: string, hl: boolean) =>
+    text
+      .split(/\s+/)
+      .filter(Boolean)
+      .map((t) => ({ text: t, highlight: hl }));
+  const at = highlight ? title.indexOf(highlight) : -1;
+  const words =
+    highlight && at >= 0
+      ? [
+          ...split(title.slice(0, at), false),
+          { text: highlight, highlight: true },
+          ...split(title.slice(at + highlight.length), false),
+        ]
+      : split(title, false);
 
   return new ImageResponse(
     <div
@@ -155,7 +169,9 @@ export async function renderOgImage({
           </div>
           <div
             style={{
-              display: "block",
+              display: "flex",
+              flexWrap: "wrap",
+              columnGap: Math.round(titleSize * 0.26),
               fontFamily: "Poppins",
               fontWeight: 600,
               fontSize: titleSize,
@@ -164,11 +180,17 @@ export async function renderOgImage({
               marginBottom: 22,
             }}
           >
-            {before}
-            {after !== undefined && (
-              <span style={{ color: C.green }}>{highlight}</span>
-            )}
-            {after}
+            {words.map((w, i) => (
+              <span
+                key={i}
+                style={{
+                  color: w.highlight ? C.green : C.ink,
+                  whiteSpace: "nowrap",
+                }}
+              >
+                {w.text}
+              </span>
+            ))}
           </div>
           <div
             style={{

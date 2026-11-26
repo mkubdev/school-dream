@@ -9,6 +9,6 @@ export default function Image() {
     kicker: "Le dossier du projet",
     title: "Projet initial",
     lead: "Contexte, terrain, équipe et budget du collège de Lao, à 30 km de Ouagadougou.",
-    photo: "/images/salle-de-classe.jpg",
+    photo: "terrain-lao.jpg",
   });
 }

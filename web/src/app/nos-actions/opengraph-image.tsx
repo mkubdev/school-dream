@@ -9,6 +9,6 @@ export default function Image() {
     kicker: "Vie associative en France",
     title: "Nos actions",
     lead: "Loto solidaire, soirée théâtre, interventions en école : nos temps forts en France.",
-    photo: "/images/teaser-actions.jpg",
+    photo: "teaser-actions.jpg",
   });
 }
