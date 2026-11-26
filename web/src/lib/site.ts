@@ -2,7 +2,7 @@
 export const SITE = {
   name: "Une école et des rêves",
   url: (
-    process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.uneecoleetdesreves.fr"
+    process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.uneecoleetdesreves.org"
   ).replace(/\/$/, ""),
   description:
     "Association loi 1901 qui construit et fait grandir un collège dans le village de Lao, à 30 km de Ouagadougou au Burkina Faso.",
