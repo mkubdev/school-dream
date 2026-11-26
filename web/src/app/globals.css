@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+/*
+ * Charte « Une école et des rêves » (maquette) : vert du Burkina, or, papier
+ * crème. Les couleurs sont des variables sémantiques redéfinies en mode
+ * sombre ; les composants n'écrivent que `bg-paper`, `text-ink-soft`… et
+ * suivent le thème sans variante `dark:`.
+ */
+@theme inline {
+  --color-green: var(--green);
+  --color-green-dark: var(--green-dark);
+  --color-green-ink: var(--green-ink);
+  --color-red: var(--red);
+  --color-gold: var(--gold);
+  --color-gold-ink: var(--gold-ink);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-paper: var(--paper);
+  --color-paper-alt: var(--paper-alt);
+  --color-line: var(--line);
+  --color-card: var(--card);
+
+  --font-serif: var(--font-source-serif), Georgia, serif;
+  --font-heading: var(--font-poppins), "Segoe UI", system-ui, sans-serif;
+
+  --radius-card: 14px;
+  --radius-panel: 18px;
+  --shadow-soft: var(--shadow);
+  --container-page: 1120px;
+}
+
+:root {
+  --green: #0a6b3d;
+  --green-dark: #08532f;
+  /* Vert lisible en texte sur fond teinté (kicker, puces). */
+  --green-ink: #0a6b3d;
+  --red: #c0392b;
+  --gold: #e0a72e;
+  --gold-ink: #8a5a00;
+  --ink: #1c2420;
+  --ink-soft: #4b5a52;
+  --paper: #fbf9f3;
+  --paper-alt: #f2ede0;
+  --line: #e4ddc9;
+  --card: #ffffff;
+  --shadow: 0 10px 30px -12px rgb(10 40 25 / 25%);
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --green-ink: #8fe0b6;
+    --gold-ink: #f4c95d;
+    --ink: #eef2ea;
+    --ink-soft: #b6c2b8;
+    --paper: #111611;
+    --paper-alt: #171d16;
+    --line: #2a332a;
+    --card: #161c15;
+    --shadow: 0 10px 30px -12px rgb(0 0 0 / 60%);
+    color-scheme: dark;
+  }
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 5.5rem;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  body {
+    @apply bg-paper font-serif text-ink antialiased;
+    line-height: 1.6;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5 {
+    @apply font-heading;
+    text-wrap: balance;
+  }
+  p,
+  li {
+    text-wrap: pretty;
+  }
+  a:focus-visible,
+  button:focus-visible,
+  summary:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: 3px;
+  }
+}
+
+@utility skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  padding: 0.6rem 1rem;
+  border-radius: 999px;
+  background: var(--green);
+  color: #fff;
+  font-family: var(--font-poppins), sans-serif;
+  font-size: 0.85rem;
+  &:focus {
+    top: 1rem;
+  }
+}

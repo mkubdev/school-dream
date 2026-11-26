@@ -1,0 +1,6 @@
+.DS_Store
+node_modules/
+.agents/
+skills-lock.json
+.claude/settings.local.json
+.claude/skills/
