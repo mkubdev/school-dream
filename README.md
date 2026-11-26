@@ -42,6 +42,6 @@ Variables d'environnement : voir `web/.env.example`.
   URL `https://<domaine>/api/revalidate?secret=<SANITY_REVALIDATE_SECRET>`,
   déclencheurs create/update/delete, filtre
   `_type in ["actualite", "action", "partenaire"]`, projection `{_type}`.
-- **Formulaire de contact** : `RESEND_API_KEY`, `CONTACT_FROM_EMAIL` (domaine
-  vérifié dans Resend), `CONTACT_TO_EMAIL`.
+- **Formulaire de contact** : aucun service à configurer, il ouvre la messagerie
+  du visiteur (`mailto:`) vers l'adresse définie dans `web/src/lib/site.ts`.
 - **CORS** : ajouter l'URL du Studio déployé si besoin (sanity.io/manage → API).
